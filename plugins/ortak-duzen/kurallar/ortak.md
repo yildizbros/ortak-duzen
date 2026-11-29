@@ -29,6 +29,7 @@ Her oturumda okunan dosyalar küçük kalır (CLAUDE.md ≈ 7 KB); başvuru belg
 
 ## Test
 Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da Eser isterse). Uzun koşu arka planda, çıktı dosyaya; konuşmaya yalnız kırmızılar ve özet girer. İlk kırmızıda dur, düzelt, `devam` ile sürdür; **kırmızı varken sonraki adıma geçilmez.** Ayrıntı: `kademeli-test`. Tasarım/metin değişince eski testi aynı adımda güncelle.
+**Ölü akış kuralı:** özellik ya da ekran kalkınca onun testi aynı adımda güncellenir ya da silinir (ölü akış testi bırakılmaz; geçici adlı `*_gecici*` / `*_8_5z*` test dosyası açılmaz, yeni davranış konu testine eklenir).
 **Yeni test önce kırmızı görülür** (düzeltmeden önce koş ya da kodu geçici boz); kalmıyorsa yeniden yaz. Test, kodun değerini kendi kopyasıyla değil davranışı sınar. Devir notuna "kırmızı görüldü" yazılır.
 **Test yalnız kod değiştiğinde koşar** (artifact, inceleme sayfası, belge işinde koşmaz). **Paket sonu sırası:** inceleme sayfası → Eser'in notları → düzeltmeler (hızlı test) → tam test en sonda → birleştirme sorusu.
 

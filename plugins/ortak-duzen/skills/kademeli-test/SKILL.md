@@ -13,8 +13,9 @@ Kurallar:
 - **İlk yeni kırmızıda dur,** nedenini düzelt, baştan değil `devam` ile sürdür (geçen, dosyası değişmeyen testler tekrar koşmaz).
 - **Kırmızı varken sonraki adıma geçme.** Düzeltilemezse dur, Eser'e sor. Bilinen-kırmızı listesine yalnız Eser'in kararıyla, düzeltileceği adım yazılarak eklenir.
 - Davranış, kimlik ya da metin değişince onu arayan testleri (`grep`) bul ve aynı adımda güncelle.
+- **Ölü akış bırakma:** özellik ya da ekran kalkınca onun testi aynı adımda güncellenir/silinir; kodda kalmayan `data-testid` arayan test bırakılmaz.
 - **Testte veriden gelen sayı** (harita, yer, kilit sayısı) sabit yazılmaz; veriden okunur.
-- **Yeni test dosyası açma;** yeni davranış konu testine bölüm olur, sığmazsa Eser'e sor.
+- **Yeni test dosyası açma;** yeni davranış konu testine bölüm olur (geçici/adım adlı test dosyası açılmaz), sığmazsa Eser'e sor.
 - **Adım yalnız kendi davranışını sınar;** bütün ekranı gezen taramalar yalnız tam turda.
 - **Aynı konudaki küçük maddeler tek dalda;** aralarında yalnız hızlı denetim, uzun test sonda bir kez.
 - **Borç ve bilinen-kırmızı listesi yalnız kısalır;** ekleme yalnız Eser'in onayıyla.
