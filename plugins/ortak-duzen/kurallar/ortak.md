@@ -35,6 +35,7 @@ Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da 
 
 ## Ekran ve inceleme
 Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görüntü açılmaz, "önceki" görüntü alınmaz).
+**Yerleşim kapısı:** canlı inceleme sayfası yayınlanmadan önce her ekran 3 ölçü × 2 temada otomatik yerleşim denetiminden geçer (taşma, kesik yazı, çakışma, elips daire); tek ihlalde yayın durur, önce ihlal düzeltilir.
 
 ## Dal, birleştirme, yayın
 Oturum yalnız kendi dalına yazar. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
