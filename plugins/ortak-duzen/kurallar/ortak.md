@@ -8,12 +8,11 @@ Proje sahibi coğrafya öğretmenidir, kod bilmez, Türkçe yazar. Kısa, sade T
 - **Adım = oturum, adım küçük.** Bir oturum bir iş; bir adımda en çok **iki iş**. Plan satırı büyükse oturum açılmadan önce ikiye bölünür (bağlam her turda yeniden okunur; 8.2b oturumu 464 bin token'a çıktı).
 - **Ad:** `<PROJE kısaltması> · <tür> · <konu>` (tür: adım kodu, `Yönetim`, `Yayın`, `Fikir`; bilgisayardaki oturumun sonuna `(yerel)`).
 - **Model:** Opus yalnız tasarım, prototip, karar, zor kod, kodlama planı · Sonnet: kararı hazır işler, kolay kod, test, tarama, kırmızı onarım, tam tur, paket sonu, bütün yönetim oturumları. İş oturumun modeline uymuyorsa ilk mesajda söyle, başlama; iş türü oturum içinde değişirse devir notu yaz, yeni oturum öner.
-- **Oturum uzunluğu (maliyet):** her tur bütün konuşmayı yeniden okur. Konuşma ≈ 150 bin token / ≈ 1 saat / ≈ 40 turu geçince ya da uzun aradan sonra: alt iş biter, DURUM.md ve devir notu (yarımsa YARIM) yazılıp gönderilir, "-2" oturumu önerilir ya da yönetici açar. Opus adımı ≈ 1 saatten uzun planlanmaz.
-- **Oturum uzunluğu (maliyet):** her tur bütün konuşmayı yeniden okur. Konuşma ≈ 150 bin token'ı (ya da ≈ 1 saat / ≈ 40 turu) geçince alt iş biter, devir notu YARIM yazılır, gönderilir, "-2" oturumu önerilir ya da yönetici açar. Opus adımı ≈ 1 saatten uzun planlanmaz; büyük iş önceden bölünür.
+- **Oturum uzunluğu (maliyet):** her tur bütün konuşmayı yeniden okur. Adım bitince bağlam ~110 bin altındaysa ve sıradaki adım aynı modeldeyse aynı oturum sıradaki adıma geçer; biçim düzeltmesi (başlık, kelime sayısı) için yeni oturum açılmaz. Konuşma ≈ 150 bin token / ≈ 1 saat / ≈ 40 turu geçince ya da uzun aradan sonra: alt iş biter, DURUM.md ve devir notu (yarımsa YARIM) yazılıp gönderilir, "-2" oturumu önerilir ya da yönetici açar. Sınır ölçümle yeniden değerlendirilir. Opus adımı ≈ 1 saatten uzun planlanmaz; büyük iş önceden bölünür.
 
 - **Plan ve tek komut:** plan her adımı tek satır yapar (kod, iş, model, bağımlılık, kutu ☐/☑; kutu adımın kendi commit'inde işaretlenir). Eser tek komut yazar: "Paket N'nin sıradaki adımını yürüt"; ortak kalıp projenin adım becerisindedir.
 - **Eser'e soru:** her zaman `AskUserQuestion` (seçenekli, öneri başta, tek mesajda en çok 4); düz metin yalnız seçenek mümkün değilse.
-- **Gece yöneticisi:** alt oturumlara "bitince yöneticiye `send_message` ile bildir" satırını koyar; 60 dakikada bir kendini uyandırır (yedek), iş bitince uyanışı siler. Paket başına yenidir, paket bitince arşivlenir; çocukların konuşmasını okumaz, yalnız daldan bakar. Devir notundaki "Haiku'ya verilen işler: N" = 0 ise nedenini sorar.
+- **Gece yöneticisi:** yalnız Eser "bu gece yürüt" deyince başlar. Alt oturumlara "bitince yöneticiye `send_message` ile bildir" satırını koyar; 60 dakikada bir kendini uyandırır (yedek), iş bitince uyanışı siler. Paket başına yenidir, bağlamı ~150 bini geçince devir yazıp yenisini açar, paket bitince arşivlenir. Alt oturumun yalnız son sonucunu okur (daldan, `get_session`, `list_events` `kinds=["result"]`); tam kayıt okumaz; uyanış başına hedef ≤ 5 bin token. Bir adım iki kez başarısız olursa paket bekletilir, sabaha not düşer. Devir notundaki "Haiku'ya verilen işler: N" = 0 ise nedenini sorar.
 - **Kapsam:** yalnız adımdaki iş. Fikirler devir notunda "Sonraya bırakılanlar"a yazılır, uygulanmaz.
 - **Arşivleme:** işi biten, gönderilen, Eser'e bildirilen ve bekleyen sorusu olmayan oturumu yöneten oturum sormadan arşivler, tek satırla bildirir. Şüphede arşivlenmez; başka projeye dokunulmaz.
 
@@ -37,7 +36,7 @@ Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da 
 Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görüntü açılmaz, "önceki" görüntü alınmaz).
 
 ## Dal, birleştirme, yayın
-Oturum yalnız kendi dalına yazar. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
+Oturum yalnız kendi dalına yazar; birleştirme paket sonu (z) test oturumunda yapılır, ayrı "Yayın" oturumu açılmaz. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
 
 ## Gizli dosyalar
 İmza anahtarı, bulut/Cloudflare anahtarı, dolu Firebase ayarı gibi gizli dosyalar depoya eklenmez, sohbete yazılmaz.
