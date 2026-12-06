@@ -31,9 +31,11 @@ Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da 
 **Ölü akış kuralı:** özellik ya da ekran kalkınca onun testi aynı adımda güncellenir ya da silinir (ölü akış testi bırakılmaz; geçici adlı `*_gecici*` / `*_8_5z*` test dosyası açılmaz, yeni davranış konu testine eklenir).
 **Yeni test önce kırmızı görülür** (düzeltmeden önce koş ya da kodu geçici boz); kalmıyorsa yeniden yaz. Test, kodun değerini kendi kopyasıyla değil davranışı sınar. Devir notuna "kırmızı görüldü" yazılır.
 **Test yalnız kod değiştiğinde koşar** (artifact, inceleme sayfası, belge işinde koşmaz). **Paket sonu sırası:** inceleme sayfası → Eser'in notları → düzeltmeler (hızlı test) → tam test en sonda → birleştirme sorusu.
+**Üç kademeli yerleşim kapısı:** commit öncesi standart bekçisi (kırılım/borç mandalı, sahne kapsamı) → adım/PR'da emülatörsüz hızlı 2D sahne kapısı (dikey, yatay, kare 1:1, klavye, masaüstü) → tam tur/CI'da koyu tema + `%125` yazı büyütme + güvenli alan + uzun metin stres testi. Taşma, binme, tam örtülme ve `< 44×44` dokunma hedefi blokerdir.
 
 ## Ekran ve inceleme
 Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görüntü açılmaz, "önceki" görüntü alınmaz).
+**2D yerleşim (`en × boy`):** dağınık `@media` yerine tek merkezli 2D eksen (`data-en` × `data-boy`) ve bileşen içi `@container`/`flex-wrap` kullanılır; dar×kısa (kare/bölünmüş ekran, klavye) yatay 2 sütuna geçmez. Kaydırılabilir ekranda etkileşimli öğe üstüne serbest `fixed/absolute` katman konmaz; yapısal Flex/Grid yuvalarında `min-width: 0; min-height: 0` korunur.
 
 ## Dal, birleştirme, yayın
 Oturum yalnız kendi dalına yazar; birleştirme paket sonu (z) test oturumunda yapılır, ayrı "Yayın" oturumu açılmaz. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
