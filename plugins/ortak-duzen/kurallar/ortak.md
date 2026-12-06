@@ -34,8 +34,8 @@ Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da 
 **Üç kademeli yerleşim kapısı:** commit öncesi standart bekçisi (kırılım/borç mandalı, sahne kapsamı) → adım/PR'da emülatörsüz hızlı 2D sahne kapısı (dikey, yatay, kare 1:1, klavye, masaüstü) → tam tur/CI'da koyu tema + `%125` yazı büyütme + güvenli alan + uzun metin stres testi. Taşma, binme, tam örtülme ve `< 44×44` dokunma hedefi blokerdir.
 
 ## Ekran ve inceleme
-Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görüntü açılmaz, "önceki" görüntü alınmaz).
-**2D yerleşim (`en × boy`):** dağınık `@media` yerine tek merkezli 2D eksen (`data-en` × `data-boy`) ve bileşen içi `@container`/`flex-wrap` kullanılır; dar×kısa (kare/bölünmüş ekran, klavye) yatay 2 sütuna geçmez. Kaydırılabilir ekranda etkileşimli öğe üstüne serbest `fixed/absolute` katman konmaz; yapısal Flex/Grid yuvalarında `min-width: 0; min-height: 0` korunur.
+Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görüntü açılmaz, "önceki" görüntü alınmaz). A/B/C tasarım seçenekleri ve canlı inceleme sayfaları dikey/yatay/web yanında **kare (1:1) ve klavye** ölçüsünü de canlı 2D sınıfıyla (`data-en` × `data-boy`) gösterir ve aynı bloker kapısından geçer.
+**2D yerleşim (`en × boy`):** dağınık `@media` ve kod içi boyut/yön `matchMedia` yerine tek merkezli 2D eksen (`data-en` × `data-boy`) ve bileşen içi `@container`/`flex-wrap` kullanılır; dar×kısa (kare/bölünmüş ekran, klavye) yatay 2 sütuna geçmez. Kaydırılabilir ekranda etkileşimli öğe üstüne serbest `position: fixed/absolute` katman konmaz; yapısal Flex/Grid yuvalarında `min-width: 0; min-height: 0` korunur.
 
 ## Dal, birleştirme, yayın
 Oturum yalnız kendi dalına yazar; birleştirme paket sonu (z) test oturumunda yapılır, ayrı "Yayın" oturumu açılmaz. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
