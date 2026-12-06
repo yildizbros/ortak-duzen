@@ -3,9 +3,9 @@ name: kademeli-test
 description: Test koşarken (adım sonu, değişiklik sonrası, "testleri koş") kademeli düzeni uygular: hızlı, adım, tam; uzun testi arka planda koşma; ilk kırmızıda durup `devam` ile sürdürme. Projenin test koşucusu varsa onu kullanır.
 ---
 # Kademeli test
-1. **Hızlı:** değişen dosyaya eşlenen testler. Alt işlerde yalnız standart bekçi + tip denetimi (saniyeler).
+1. **Hızlı:** değişen dosyaya eşlenen testler (ekran/stil değiştiyse akıllı hızlı 2D sahne kapısı ilgili sahnelerde ya da ortak stilde tüm sahnelerde otomatik koşar). Alt işlerde yalnız standart bekçi + tip denetimi (saniyeler).
 2. **Adım:** hızlı + adımın kendi listesi. Her adımın sonunda bir kez.
-3. **Tam:** bütün testler; yalnız son (kapanış) adımında ya da Eser isterse. Bütün ekranı gezen uzun testler yalnız burada.
+3. **Tam:** bütün testler + tam 2D yerleşim kapısı (koyu tema, `%125` yazı, güvenli alan, uzun metin `?zor=1`); yalnız son (kapanış) adımında ya da Eser isterse. Bütün ekranı gezen uzun testler yalnız burada.
 Kurallar:
 - Projenin koşucusunu kullan (NetHarita: `kaynak/araclar/test_calistir.mjs hizli|adim <NN>|konu <ad>|devam|tam`); yoksa `package.json` betikleri.
 - **Uzun koşuyu arka planda başlat**; beklerken devir notunu ve belgeleri yaz. Çıktıyı dosyaya yönlendir, `tail` ile yalnız son ~20 satırı göster; hata varsa yalnız hatalı testin ayrıntısına bak (test koşusunu ve uzun günlük okumayı Haiku alt ajanına ver, kısa özet dönsün).
