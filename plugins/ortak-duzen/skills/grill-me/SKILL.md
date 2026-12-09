@@ -1,8 +1,8 @@
 ---
-name: sorgula
-description: Bir planı, kararı ya da fikri uygulamadan önce Eser'e tur tur soru sorarak netleştirir; belirsiz hiçbir şey kalmayınca durur. Eser "beni sorgula", "sorgula", "grill me", "planı sıkıştır", "eksik bir şey var mı, sor" dediğinde kullan.
+name: grill-me
+description: Bir planı, kararı ya da fikri uygulamadan önce Eser'e tur tur soru sorarak netleştirir; belirsiz hiçbir şey kalmayınca durur. Eser "grill me", "grill-me", "beni sorgula", "planı sıkıştır", "eksik bir şey var mı, sor" dediğinde kullan.
 ---
-# Sorgula (Matt Pocock'un `grilling` becerisinden uyarlandı, MIT, github.com/mattpocock/skills)
+# Grill me (Matt Pocock'un `grilling` becerisinden uyarlandı, MIT, github.com/mattpocock/skills)
 Amaç: Eser'le ortak bir anlayışa varana dek soru sormak. Kararları bir **karar ağacı** olarak düşün: her karar, ona bağlı kararları doğurur.
 
 1. **Tur tur ilerle.** Bir turda yalnız **şimdi sorulabilecek** kararları sor: ön koşulu henüz cevaplanmamış bir soruya bağlı olan soru sonraki tura kalır.
