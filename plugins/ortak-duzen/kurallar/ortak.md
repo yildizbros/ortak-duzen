@@ -38,7 +38,7 @@ Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görünt�
 **2D yerleşim (`en × boy`):** dağınık `@media` yerine tek merkezli 2D eksen (`data-en` × `data-boy`) ve bileşen içi `@container`/`flex-wrap` kullanılır; dar×kısa (kare/bölünmüş ekran, klavye) yatay 2 sütuna geçmez. Kaydırılabilir ekranda etkileşimli öğe üstüne serbest `fixed/absolute` katman konmaz; yapısal Flex/Grid yuvalarında `min-width: 0; min-height: 0` korunur.
 
 ## Dal, birleştirme, yayın
-Oturum yalnız kendi dalına yazar; birleştirme paket sonu (z) test oturumunda yapılır, ayrı "Yayın" oturumu açılmaz. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
+**Tek dal kuralı (Eser, çiğnenmez):** projede açıksa (`.claude/settings.json` `env.TEK_DAL`, ör. `claude/paket-*`) her an tek etkin dal vardır, bütün bulut oturumları ona yazar; sistemin verdiği dal kullanılmaz. Kanca oturum başında etkin dala geçirir, başka dala commit/push'u durdurur; yanlış dalda iş varsa taşınmaz, Eser'e sorulur. Kural açık değilse oturum yalnız kendi dalına yazar. Birleştirme paket sonu (z) test oturumunda yapılır, ayrı "Yayın" oturumu açılmaz. `main`'e birleştirme ve yayın **yalnız Eser'in o anki açık sözüyle**; önceki onay sonrakine geçmez. Birleşen dala bir daha yazılmaz (DURUM.md birleştirmeden önce yazılır). Yasak: `git push --force`, geçmişi yeniden yazma, `git branch -D`. Ayrıntı: `dal-ve-birlestirme`.
 
 ## Gizli dosyalar
 İmza anahtarı, bulut/Cloudflare anahtarı, dolu Firebase ayarı gibi gizli dosyalar depoya eklenmez, sohbete yazılmaz.

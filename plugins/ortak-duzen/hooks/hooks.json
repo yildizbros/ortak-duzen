@@ -7,6 +7,11 @@
             "type": "command",
             "command": "cat \"${CLAUDE_PLUGIN_ROOT}/kurallar/ortak.md\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tek-dal.mjs\" gecis",
+            "timeout": 60
           }
         ]
       }
@@ -19,6 +24,16 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/okuma-uyarisi.mjs\" || true",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tek-dal.mjs\" bekci",
+            "timeout": 60
           }
         ]
       }
