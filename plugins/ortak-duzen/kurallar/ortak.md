@@ -24,7 +24,11 @@ Proje sahibi coğrafya öğretmenidir, kod bilmez, Türkçe yazar. Kısa, sade T
 - Kod sık gönderilir (konteyner kapanınca gönderilmemiş iş kaybolur).
 
 ## Belgeler
-Her oturumda okunan dosyalar küçük kalır (CLAUDE.md ≈ 7 KB); başvuru belgeleri `grep` ile bölüm bölüm okunur; belge yerinde güncellenir, günlük gibi eklenmez. Tavan projenin bekçisindedir.
+- **Üç katman:** çekirdek CLAUDE.md ≤ 5 KB (büyük belge `@` ile eklenmez) · başvuru belgeleri (başta bölüm listesi, `grep` ile bölüm okunur) · akış (DURUM ≤ 2 KB, plan tablosu ≤ 20 KB, SONRAYA ≤ 10 madde, devir ≤ 300 kelime). Belge yerinde güncellenir, günlük gibi eklenmez.
+- **Tavan** projenin `.claude/belge-tavan.json` dosyasındadır; belge bekçisi hızlı testte denetler, aşınca kırmızı.
+- **Tek arşiv** klasörü; aramaya girmez (`.ignore`), okuma/arama girişiminde kanca Eser'e sorar. Arşive taşıma serbest; erişim sayısı devir notuna yazılmaz.
+- **Karar ve şüpheli kayıtları paketinde biter:** paket kapanınca arşive gider, sonraki oturuma taşınmaz.
+- **Tasarım belgesi ekran kaydı tutmaz:** yeni ekran kararı devir notunda kalır, anayasaya yalnız genel kural girer.
 
 ## Test
 Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da Eser isterse). Uzun koşu arka planda, çıktı dosyaya; konuşmaya yalnız kırmızılar ve özet girer. İlk kırmızıda dur, düzelt, `devam` ile sürdür; **kırmızı varken sonraki adıma geçilmez.** Ayrıntı: `kademeli-test`. Tasarım/metin değişince eski testi aynı adımda güncelle.

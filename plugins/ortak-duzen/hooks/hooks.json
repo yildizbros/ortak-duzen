@@ -12,6 +12,11 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/tek-dal.mjs\" gecis",
             "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/eski-kopya.mjs\" || true",
+            "timeout": 30
           }
         ]
       }
@@ -23,6 +28,16 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/okuma-uyarisi.mjs\" || true",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Glob|Bash|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/arsiv-koruma.mjs\" || true",
             "timeout": 5
           }
         ]
