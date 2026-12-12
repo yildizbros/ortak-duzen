@@ -10,7 +10,8 @@ try {
       const st = statSync(p);
       if (st.isFile() && st.size < 20e6 && st.size > 8000) {
         const lines = readFileSync(p, 'utf8').split('\n').length;
-        if (lines > 400) msg = `Uyarı: ${p} ${lines} satır ve sınırsız okunuyor. Bunu okuyucu ajanına ver (Eser'in kalıcı izni var) ya da limit/offset ile ilgili aralığı oku.`;
+        const kb = Math.round(st.size / 1024);
+        if (lines > 400 || st.size > 40 * 1024) msg = `Uyarı: ${p} ${lines} satır, ${kb} KB ve sınırsız okunuyor. Bunu okuyucu ajanına ver (Eser'in kalıcı izni var) ya da limit/offset ya da grep ile ilgili aralığı oku.`;
       }
     }
   } else if (inp.tool_name === 'Bash') {
