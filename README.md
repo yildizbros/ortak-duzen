@@ -19,3 +19,6 @@ const yol = [process.env.ORTAK_DUZEN_KOK && join(process.env.ORTAK_DUZEN_KOK, ek
 if (!yol) process.exit(0);
 process.exit(spawnSync(process.execPath, [yol, fileURLToPath(new URL('..', import.meta.url))], { stdio: 'inherit' }).status ?? 0);
 ```
+
+## Bağlam uyarısı (0.2.8)
+`hooks/baglam-uyarisi.mjs` (UserPromptSubmit): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 150 bin ve 200 binde oturum başına birer kez uyarır (durum: geçici klasörde `ortak-duzen-baglam-<oturum>.json`). Hiçbir şeyi durdurmaz.
