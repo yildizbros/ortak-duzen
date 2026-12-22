@@ -20,5 +20,6 @@ if (!yol) process.exit(0);
 process.exit(spawnSync(process.execPath, [yol, fileURLToPath(new URL('..', import.meta.url))], { stdio: 'inherit' }).status ?? 0);
 ```
 
-## Bağlam uyarısı (0.2.8)
-`hooks/baglam-uyarisi.mjs` (UserPromptSubmit): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 150 bin ve 200 binde oturum başına birer kez uyarır (durum: geçici klasörde `ortak-duzen-baglam-<oturum>.json`). Hiçbir şeyi durdurmaz.
+## Bağlam uyarısı (0.2.9)
+`hooks/baglam-uyarisi.mjs` (UserPromptSubmit ve PostToolUse): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 150 bin ve 200 binde oturum başına birer kez uyarır (durum: geçici klasörde `ortak-duzen-baglam-<oturum>-150` / `-200`). PostToolUse sayesinde kendi başına uzun çalışan oturum da uyarılır. Alt ajanın araç çağrıları atlanır; kaydın yalnız sonu okunur. Hiçbir şeyi durdurmaz.
+Test: `node --test plugins/ortak-duzen/testler/*.test.mjs`
