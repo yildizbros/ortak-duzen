@@ -21,5 +21,5 @@ process.exit(spawnSync(process.execPath, [yol, fileURLToPath(new URL('..', impor
 ```
 
 ## Bağlam uyarısı (0.2.9)
-`hooks/baglam-uyarisi.mjs` (UserPromptSubmit ve PostToolUse): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 150 bin ve 200 binde oturum başına birer kez uyarır (durum: geçici klasörde `ortak-duzen-baglam-<oturum>-150` / `-200`). PostToolUse sayesinde kendi başına uzun çalışan oturum da uyarılır. Alt ajanın araç çağrıları atlanır; kaydın yalnız sonu okunur. Hiçbir şeyi durdurmaz.
+`hooks/baglam-uyarisi.mjs` (UserPromptSubmit ve PostToolUse): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 185 bin ve 200 binde oturum başına birer kez uyarır (durum: geçici klasörde `ortak-duzen-baglam-<oturum>-185` / `-200`). PostToolUse sayesinde kendi başına uzun çalışan oturum da uyarılır. Alt ajanın araç çağrıları atlanır; kaydın yalnız sonu okunur. Hiçbir şeyi durdurmaz.
 Test: `node --test plugins/ortak-duzen/testler/*.test.mjs`

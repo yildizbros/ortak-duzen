@@ -43,13 +43,15 @@ test('hooks.json: kanca hem kullanıcı mesajında hem her araçtan sonra çalı
   }
 });
 
-test('araç sonrasında 150 ve 200 binde birer kez uyarır', async (t) => {
+test('araç sonrasında 185 ve 200 binde birer kez uyarır', async (t) => {
   const o = oturum(t, yanit(100000));
   assert.equal(await o.kos(), null);
-  o.ekle(yanit(160000));
+  o.ekle(yanit(184999));
+  assert.equal(await o.kos(), null);
+  o.ekle(yanit(190000));
   const a = await o.kos();
   assert.equal(a.hookEventName, 'PostToolUse');
-  assert.match(a.additionalContext, /150 BİNİ.*ölçülen: 160 bin/s);
+  assert.match(a.additionalContext, /185 BİNİ.*ölçülen: 190 bin/s);
   assert.equal(await o.kos(), null);
   o.ekle(yanit(205000));
   assert.match((await o.kos()).additionalContext, /200 BİNİ/);
@@ -57,25 +59,25 @@ test('araç sonrasında 150 ve 200 binde birer kez uyarır', async (t) => {
 });
 
 test('kullanıcı mesajında verilen uyarı araç sonrasında yinelenmez', async (t) => {
-  const o = oturum(t, yanit(160000));
+  const o = oturum(t, yanit(190000));
   assert.equal((await o.kos({ hook_event_name: 'UserPromptSubmit' })).hookEventName, 'UserPromptSubmit');
   assert.equal(await o.kos(), null);
 });
 
 test('aynı anda biten araçlar tek uyarı verir', async (t) => {
-  const o = oturum(t, yanit(160000));
+  const o = oturum(t, yanit(190000));
   const sonuc = await Promise.all(Array.from({ length: 12 }, () => o.kos()));
   assert.equal(sonuc.filter(Boolean).length, 1);
 });
 
 test('alt ajanın araç çağrısı uyarı vermez ve ana oturumun uyarısını tüketmez', async (t) => {
-  const o = oturum(t, yanit(160000));
+  const o = oturum(t, yanit(190000));
   assert.equal(await o.kos({ agent_id: 'a1', agent_type: 'okuyucu' }), null);
-  assert.match((await o.kos()).additionalContext, /150 BİNİ/);
+  assert.match((await o.kos()).additionalContext, /185 BİNİ/);
 });
 
 test('--agent ile açılan ana oturum (yalnız agent_type) uyarılır', async (t) => {
-  const o = oturum(t, yanit(160000));
+  const o = oturum(t, yanit(190000));
   assert.ok(await o.kos({ agent_type: 'claude' }));
 });
 
@@ -85,13 +87,13 @@ test('kayıttaki alt ajan yanıtı ana bağlam sayılmaz', async (t) => {
 });
 
 test('son yanıttan sonra çok büyük araç çıktısı olsa da ölçer', async (t) => {
-  const o = oturum(t, yanit(160000) + JSON.stringify({ type: 'user', icerik: 'ç'.repeat(900000) }) + '\n');
+  const o = oturum(t, yanit(190000) + JSON.stringify({ type: 'user', icerik: 'ç'.repeat(900000) }) + '\n');
   assert.ok(await o.kos());
 });
 
 test('kaydın tamamını okumaz (600 MB kayıtta da uyarır)', async (t) => {
   const o = oturum(t);
   truncateSync(o.kayit, 600 * 1024 * 1024); // seyrek dosya, diskte yer tutmaz
-  o.ekle('\n' + yanit(160000));
+  o.ekle('\n' + yanit(190000));
   assert.ok(await o.kos());
 });
