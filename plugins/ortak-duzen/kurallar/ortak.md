@@ -31,11 +31,11 @@ Proje sahibi coğrafya öğretmenidir, kod bilmez, Türkçe yazar. Kısa, sade T
 - **Tasarım belgesi ekran kaydı tutmaz:** yeni ekran kararı devir notunda kalır, anayasaya yalnız genel kural girer.
 
 ## Test
-Kademeli koş: **hızlı** → **adım** → **tam** (yalnız son adımda ya da Eser isterse). Uzun koşu arka planda, çıktı dosyaya; konuşmaya yalnız kırmızılar ve özet girer. İlk kırmızıda dur, düzelt, `devam` ile sürdür; **kırmızı varken sonraki adıma geçilmez.** Ayrıntı: `kademeli-test`. Tasarım/metin değişince eski testi aynı adımda güncelle.
+Kademeli koş: **hızlı** → **adım** → **tam**. **Küçük/ara adımlardan sonra uzun test koşulmaz:** yalnız hızlı denetim ve değişen kodun konu testi. Uzun testler (adım listesi, E2E, yerleşim, tam tur) paket sonunda ya da Eser isterse. Uzun koşu arka planda, çıktı dosyaya; konuşmaya yalnız kırmızılar ve özet girer. İlk kırmızıda dur, düzelt, `devam` ile sürdür; **kırmızı varken sonraki adıma geçilmez.** Ayrıntı: `kademeli-test`. Tasarım/metin değişince eski testi aynı adımda güncelle.
 **Ölü akış kuralı:** özellik ya da ekran kalkınca onun testi aynı adımda güncellenir ya da silinir (ölü akış testi bırakılmaz; geçici adlı `*_gecici*` / `*_8_5z*` test dosyası açılmaz, yeni davranış konu testine eklenir).
 **Yeni test önce kırmızı görülür** (düzeltmeden önce koş ya da kodu geçici boz); kalmıyorsa yeniden yaz. Test, kodun değerini kendi kopyasıyla değil davranışı sınar. Devir notuna "kırmızı görüldü" yazılır.
 **Test yalnız kod değiştiğinde koşar** (artifact, inceleme sayfası, belge işinde koşmaz). **Paket sonu sırası:** inceleme sayfası → Eser'in notları → düzeltmeler (hızlı test) → tam test en sonda → birleştirme sorusu.
-**Üç kademeli yerleşim kapısı:** commit öncesi standart bekçisi (kırılım/borç mandalı, sahne kapsamı) → adım/PR'da emülatörsüz hızlı 2D sahne kapısı (dikey, yatay, kare 1:1, klavye, masaüstü) → tam tur/CI'da koyu tema + `%125` yazı büyütme + güvenli alan + uzun metin stres testi. Taşma, binme, tam örtülme ve `< 44×44` dokunma hedefi blokerdir.
+**Üç kademeli yerleşim kapısı:** commit öncesi standart bekçisi (kırılım/borç mandalı, sahne kapsamı) → paket sonunda/PR'da emülatörsüz hızlı 2D sahne kapısı (dikey, yatay, kare 1:1, klavye, masaüstü) → tam tur/CI'da koyu tema + `%125` yazı büyütme + güvenli alan + uzun metin stres testi. Taşma, binme, tam örtülme ve `< 44×44` dokunma hedefi blokerdir.
 
 ## Ekran ve inceleme
 Ekran görüntüsü ve inceleme yalnız **paket sonunda** (ara adımda görüntü açılmaz, "önceki" görüntü alınmaz).
