@@ -59,10 +59,17 @@ if (KIP === 'gecis') {
     if (dalSerbestMi(simdiki, adaylar).izin) { yaz(`oturum \`${simdiki}\` dalında; bütün iş bu dala yazılır.`); process.exit(0); }
     if (adaylar.length !== 1) { yaz(dalSerbestMi(simdiki, adaylar).neden + ' Sistemin verdiği dala yazılmaz.'); process.exit(0); }
     const etkin = adaylar[0];
-    git(['fetch', '-q', 'origin', etkin], proje);
+    // Açık hedef: tek dallı klonda da `origin/<etkin>` oluşsun.
+    git(['fetch', '-q', 'origin', `+refs/heads/${etkin}:refs/remotes/origin/${etkin}`], proje);
     const temiz = git(['status', '--porcelain'], proje) === '';
+    const ileri = (taban, uc) => git(['rev-list', '--count', `${taban}..${uc}`], proje) !== '0';
     let kendiCommit = true;
-    try { kendiCommit = git(['rev-list', '--count', 'origin/main..HEAD'], proje) !== '0' && git(['rev-list', '--count', `origin/${etkin}..HEAD`], proje) !== '0'; } catch { /* bilinmiyorsa taşıma */ }
+    try {
+      // Önce etkin dal: HEAD'in hepsi oradaysa `origin/main` sorulmaz (etkin daldan açılan klonda yoktur).
+      kendiCommit = ileri(`origin/${etkin}`, 'HEAD') && ileri('origin/main', 'HEAD');
+      // `checkout -B` yerel etkin dalı ezer: gönderilmemiş commit'i varsa o da iştir.
+      if (!kendiCommit && git(['branch', '--list', etkin], proje)) kendiCommit = ileri(`origin/${etkin}`, `refs/heads/${etkin}`);
+    } catch { kendiCommit = true; /* bilinmiyorsa taşıma */ }
     if (!temiz || kendiCommit) {
       yaz(`oturum \`${simdiki}\` dalında açıldı ve içinde iş var; etkin dal \`${etkin}\`. Hiçbir şeyi taşıma: dur, Eser'e sade dille anlatıp AskUserQuestion ile sor.`);
       process.exit(0);
