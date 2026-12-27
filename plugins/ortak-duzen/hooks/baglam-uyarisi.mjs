@@ -1,5 +1,6 @@
 // UserPromptSubmit ve PostToolUse: konuşma kaydındaki son asistan yanıtının kullanımından bağlam boyunu
-// hesaplar (input + cache_read + cache_creation). 185 bin ve 200 bin eşiklerinde oturum başına birer kez uyarır.
+// hesaplar (input + cache_read + cache_creation). 185 binde oturum başına bir kez uyarır; 200 binden sonra uyarı
+// yinelenir (her kullanıcı mesajında ve bağlam her 5 bin büyüdüğünde).
 // PostToolUse, kullanıcı mesajı almadan uzun süre çalışan oturumlar içindir. Alt ajanın araç çağrısı
 // (agent_id dolu) atlanır. Kaydın yalnız sonu okunur. Hiçbir şeyi durdurmaz. Hata olursa sessiz geçer.
 import { readFileSync, existsSync, writeFileSync, openSync, readSync, fstatSync, closeSync } from 'node:fs';
@@ -38,13 +39,17 @@ try {
   if (inp.agent_id || !tp || !existsSync(tp)) process.exit(0);
   const sid = String(inp.session_id || 'x').replace(/[^\w-]/g, '');
   const isaret = (k) => join(tmpdir(), `ortak-duzen-baglam-${sid}-${k}`);
-  if (existsSync(isaret('200'))) process.exit(0); // söylenecek bir şey kalmadı
   const boy = sonBoy(tp);
   if (boy == null) process.exit(0);
   const gecilen = ESIKLER.filter(([e]) => boy >= e); // büyükten küçüğe
   if (!gecilen.length) process.exit(0);
-  // 'wx': aynı anda biten araçlardan yalnız biri uyarır
-  try { writeFileSync(isaret(gecilen[0][1]), '', { flag: 'wx' }); } catch { process.exit(0); }
+  const [esik, ad] = gecilen[0];
+  const yineler = ad === '200';
+  // 200 binden sonra her 5 binlik dilim ayrı işaret alır. 'wx': aynı anda biten araçlardan yalnız biri uyarır.
+  const dilim = yineler ? `${ad}-${Math.floor((boy - esik) / 5000)}` : ad;
+  try { writeFileSync(isaret(dilim), '', { flag: 'wx' }); } catch {
+    if (!(yineler && inp.hook_event_name === 'UserPromptSubmit')) process.exit(0);
+  }
   // geçilen alt eşikler de verilmiş sayılır (ör. doğrudan 200 bine çıkıldıysa 185 ayrıca söylenmez)
   for (const [, k] of gecilen.slice(1)) writeFileSync(isaret(k), '');
   const ileti = `${gecilen[0][2]} (ölçülen: ${Math.round(boy / 1000)} bin token)`;

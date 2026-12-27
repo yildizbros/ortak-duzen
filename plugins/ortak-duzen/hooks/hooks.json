@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/okuma-uyarisi.mjs\" || true",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/okuma-siniri.mjs\" || true",
             "timeout": 5
           }
         ]
