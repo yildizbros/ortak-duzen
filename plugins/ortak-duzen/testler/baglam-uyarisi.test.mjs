@@ -43,7 +43,7 @@ test('hooks.json: kanca hem kullanıcı mesajında hem her araçtan sonra çalı
   }
 });
 
-test('araç sonrasında 185 ve 200 binde birer kez uyarır', async (t) => {
+test('araç sonrasında 185 binde bir kez, 200 binde uyarır', async (t) => {
   const o = oturum(t, yanit(100000));
   assert.equal(await o.kos(), null);
   o.ekle(yanit(184999));
@@ -56,6 +56,18 @@ test('araç sonrasında 185 ve 200 binde birer kez uyarır', async (t) => {
   o.ekle(yanit(205000));
   assert.match((await o.kos()).additionalContext, /200 BİNİ/);
   assert.equal(await o.kos(), null);
+});
+
+test('200 binden sonra bağlam büyüdükçe ve her kullanıcı mesajında uyarı yinelenir', async (t) => {
+  const o = oturum(t, yanit(201000));
+  assert.ok(await o.kos());
+  o.ekle(yanit(203000));
+  assert.equal(await o.kos(), null); // 5 binlik aynı dilim
+  o.ekle(yanit(207000));
+  assert.match((await o.kos()).additionalContext, /200 BİNİ.*207 bin/s);
+  o.ekle(yanit(214000));
+  assert.ok(await o.kos());
+  for (let i = 0; i < 2; i++) assert.match((await o.kos({ hook_event_name: 'UserPromptSubmit' })).additionalContext, /200 BİNİ/);
 });
 
 test('kullanıcı mesajında verilen uyarı araç sonrasında yinelenmez', async (t) => {

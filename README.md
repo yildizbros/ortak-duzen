@@ -21,5 +21,9 @@ process.exit(spawnSync(process.execPath, [yol, fileURLToPath(new URL('..', impor
 ```
 
 ## Bağlam uyarısı (0.2.9)
-`hooks/baglam-uyarisi.mjs` (UserPromptSubmit ve PostToolUse): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 185 bin ve 200 binde oturum başına birer kez uyarır (durum: geçici klasörde `ortak-duzen-baglam-<oturum>-185` / `-200`). PostToolUse sayesinde kendi başına uzun çalışan oturum da uyarılır. Alt ajanın araç çağrıları atlanır; kaydın yalnız sonu okunur. Hiçbir şeyi durdurmaz.
+`hooks/baglam-uyarisi.mjs` (UserPromptSubmit ve PostToolUse): konuşma kaydındaki son asistan yanıtının `input + cache_read + cache_creation` token toplamını bağlam boyu sayar; 185 binde oturum başına bir kez uyarır; 200 binden sonra her kullanıcı mesajında ve bağlam her 5 bin büyüdüğünde yineler (durum: geçici klasörde `ortak-duzen-baglam-<oturum>-185` / `-200-<dilim>`). PostToolUse sayesinde kendi başına uzun çalışan oturum da uyarılır. Alt ajanın araç çağrıları atlanır; kaydın yalnız sonu okunur. Hiçbir şeyi durdurmaz.
+
+## Okuma sınırı (0.2.13)
+`hooks/okuma-siniri.mjs` (PreToolUse: Read, Bash): konuşmaya 30 KB'den büyük dosya içeriği sokacak okumayı engeller; oturum sürer. Satır sayısı değil okunacak boy ölçülür (Read'de `offset`/`limit` aralığı; terminalde `cat`, `head`, `tail`, `sed`, `nl`, boru ve yönlendirme hesaba katılır). `okuyucu` ajanı, görsel, PDF ve defter (`.ipynb`) muaftır. Betik içinden ya da `$(...)` ile okuma ölçülmez.
+
 Test: `node --test plugins/ortak-duzen/testler/*.test.mjs`
